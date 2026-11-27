@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StegoChain — Blockchain-Based Secure Hidden-Message Image Platform</title>
+  <meta name="description" content="Hide the Message. Verify the Image. Trust the Proof. Academic platform combining LSB steganography, AES-256-GCM encryption, and Ethereum blockchain integrity verification." />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/network-monitor.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">StegoChain</span>
+          <span class="brand-tagline">Secure Image Transmission & Verification</span>
+        </div>
+      </div>
+
+      <nav>
+        <ul class="nav-links">
+          <li class="nav-item">
+            <button class="nav-btn active" data-view="landing">
+              <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+              Overview
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-btn" data-view="dashboard">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+              Dashboard
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-btn" data-view="hide">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              Hide Message
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-btn" data-view="extract">
+              <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              Extract Message
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-btn" data-view="verify">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Verify Image
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-btn" data-view="explorer">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+              Blockchain Explorer
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-btn" data-view="network-monitor">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"></circle><circle cx="5" cy="6" r="2"></circle><circle cx="19" cy="6" r="2"></circle><circle cx="5" cy="18" r="2"></circle><circle cx="19" cy="18" r="2"></circle><path d="M7 7.5 10 10M17 7.5 14 10M7 16.5 10 14M17 16.5 14 14"></path></svg>
+              Network Monitor
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-btn" data-view="settings">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              Settings & Docs
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="network-pill" id="nav-network-pill">
+        <span class="status-dot" id="nav-status-dot"></span>
+        <span id="nav-status-label">Checking Network...</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Views Container -->
+  <main class="main-content">
+
+    <!-- ========================================== -->
+    <!-- VIEW 1: LANDING PAGE -->
+    <!-- ========================================== -->
+    <section id="view-landing" class="view-section active">
+      <div style="text-align: center; max-width: 840px; margin: 2.5rem auto 3.5rem;">
+        <span class="badge badge-success" style="margin-bottom: 1rem;">ACADEMIC CYBERSECURITY & BLOCKCHAIN PLATFORM</span>
+        <h1 style="font-size: 2.75rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 1.25rem;">
+          Hide the Message. <span style="background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Verify the Image.</span> Trust the Proof.
+        </h1>
+        <p style="font-size: 1.1rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 2rem;">
+          StegoChain integrates <strong>1-bit LSB image steganography</strong>, <strong>AES-256-GCM authenticated encryption</strong>, and <strong>Ethereum smart contract fingerprints</strong> into a unified security pipeline. Transmit confidential communications with cryptographic privacy and independently verifiable proof of integrity.
+        </p>
+        <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+          <button class="btn btn-primary" data-action-view="hide">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Start Secure Transmission
+          </button>
+          <button class="btn btn-secondary" data-action-view="verify">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Verify Image Integrity
+          </button>
+        </div>
+      </div>
+
+      <!-- Core Pillars Grid -->
+      <div class="grid-3" style="margin-bottom: 3.5rem;">
+        <div class="card">
+          <div style="width: 48px; height: 48px; border-radius: 8px; background: rgba(6, 182, 212, 0.15); display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; color: var(--accent-cyan);">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+          </div>
+          <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Image Steganography</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+            Conceals the very existence of confidential data by embedding it into the least significant bits of RGB pixel channels in lossless PNG images. Preserves the alpha channel intact to eliminate visual artifacts.
+          </p>
+        </div>
+
+        <div class="card">
+          <div style="width: 48px; height: 48px; border-radius: 8px; background: rgba(99, 102, 241, 0.15); display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; color: var(--accent-indigo);">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          </div>
+          <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Authenticated Encryption</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+            Protects message contents with AES-256-GCM. Derives cryptographic keys using calibrated scrypt KDF with random 128-bit salts and 96-bit fresh nonces, ensuring confidentiality and tamper resistance.
+          </p>
+        </div>
+
+        <div class="card">
+          <div style="width: 48px; height: 48px; border-radius: 8px; background: rgba(16, 185, 129, 0.15); display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; color: var(--status-success);">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          </div>
+          <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Blockchain Verification</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+            Registers exact-file SHA-256 digests in an immutable Solidity smart contract. Recipients can independently verify that an image is identical byte-for-byte to the registered record without storing messages on-chain.
+          </p>
+        </div>
+      </div>
+
+      <!-- Sender-to-Recipient Workflow -->
+      <div class="card" style="margin-bottom: 3.5rem;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Sender-to-Recipient Pipeline Workflow</div>
+            <div class="card-subtitle">How StegoChain unifies steganography, cryptography, and distributed ledger integrity</div>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-top: 1rem;">
+          <div style="background: var(--bg-tertiary); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+            <div style="font-size: 0.75rem; color: var(--accent-cyan); font-weight: 700; margin-bottom: 0.4rem;">STEP 01: ENCRYPT</div>
+            <div style="font-size: 0.95rem; font-weight: 600; margin-bottom: 0.4rem;">AES-256-GCM + scrypt</div>
+            <p style="font-size: 0.8rem; color: var(--text-dim); line-height: 1.5;">Sender enters secret message & passphrase. Key is derived via scrypt, encrypted with AES-GCM, generating serialized ciphertext + tag.</p>
+          </div>
+
+          <div style="background: var(--bg-tertiary); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+            <div style="font-size: 0.75rem; color: var(--accent-cyan); font-weight: 700; margin-bottom: 0.4rem;">STEP 02: EMBED</div>
+            <div style="font-size: 0.95rem; font-weight: 600; margin-bottom: 0.4rem;">LSB Insertion & Quality</div>
+            <p style="font-size: 0.8rem; color: var(--text-dim); line-height: 1.5;">Payload is embedded into RGB channel LSBs with STEG01 header. Generates PNG; measures PSNR, MSE, and SSIM distortion.</p>
+          </div>
+
+          <div style="background: var(--bg-tertiary); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+            <div style="font-size: 0.75rem; color: var(--accent-cyan); font-weight: 700; margin-bottom: 0.4rem;">STEP 03: ANCHOR</div>
+            <div style="font-size: 0.95rem; font-weight: 600; margin-bottom: 0.4rem;">Smart Contract Proof</div>
+            <p style="font-size: 0.8rem; color: var(--text-dim); line-height: 1.5;">Exact SHA-256 file digest is calculated and registered in the StegoChainRegistry smart contract, binding fingerprint to a block timestamp.</p>
+          </div>
+
+          <div style="background: var(--bg-tertiary); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+            <div style="font-size: 0.75rem; color: var(--accent-cyan); font-weight: 700; margin-bottom: 0.4rem;">STEP 04: VERIFY & EXTRACT</div>
+            <div style="font-size: 0.95rem; font-weight: 600; margin-bottom: 0.4rem;">Integrity & Decryption</div>
+            <p style="font-size: 0.8rem; color: var(--text-dim); line-height: 1.5;">Recipient verifies file hash against contract record. If MATCH, payload is extracted and decrypted using the shared passphrase.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security Boundaries and Limitations -->
+      <div class="card" style="border-left: 4px solid var(--accent-indigo);">
+        <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="var(--accent-indigo)" fill="none"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          Important Security Boundaries & Academic Disclosures
+        </h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.5rem;">
+          • <strong>Steganography vs. Encryption vs. Blockchain:</strong> Steganography hides the <em>existence</em> of a message; encryption protects its <em>content</em>; blockchain provides an <em>independently verifiable timestamped record</em>. None of these alone provides complete security.
+        </p>
+        <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.5rem;">
+          • <strong>What a Blockchain Match Proves:</strong> A MATCH proves that the uploaded image file bytes are identical to the registered fingerprint. It does <em>not</em> prove that the sender was authentic in the real-world sense or that the image itself is genuine.
+        </p>
+        <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+          • <strong>Lossy Re-compression:</strong> LSB steganography requires lossless formats (PNG). Converting to lossy formats (JPEG/WebP) or social media resizing will destroy embedded LSB data and invalidate the SHA-256 hash.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 2: DASHBOARD -->
+    <!-- ========================================== -->
+    <section id="view-dashboard" class="view-section">
+      <div style="margin-bottom: 2rem;">
+        <h2 style="font-size: 1.85rem; font-weight: 700; margin-bottom: 0.25rem;">Security Dashboard</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Real-time overview of local blockchain records and transmission integrity</p>
+      </div>
+
+      <!-- Quick Stats Row -->
+      <div class="grid-4" style="margin-bottom: 2rem;">
+        <div class="stat-widget">
+          <div class="stat-icon"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></div>
+          <div class="stat-info">
+            <span class="stat-label">Registered Fingerprints</span>
+            <span class="stat-value" id="dash-total-records">0</span>
+          </div>
+        </div>
+
+        <div class="stat-widget">
+          <div class="stat-icon" style="background: rgba(16, 185, 129, 0.15); color: var(--status-success);"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+          <div class="stat-info">
+            <span class="stat-label">On-Chain Verifications</span>
+            <span class="stat-value" id="dash-verified-count">0</span>
+          </div>
+        </div>
+
+        <div class="stat-widget">
+          <div class="stat-icon" style="background: rgba(6, 182, 212, 0.15); color: var(--accent-cyan);"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
+          <div class="stat-info">
+            <span class="stat-label">Block Height</span>
+            <span class="stat-value" id="dash-block-height">N/A</span>
+          </div>
+        </div>
+
+        <div class="stat-widget">
+          <div class="stat-icon" style="background: rgba(245, 158, 11, 0.15); color: var(--status-warning);"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+          <div class="stat-info">
+            <span class="stat-label">Active Network</span>
+            <span class="stat-value" style="font-size: 1.05rem;" id="dash-network-name">Checking...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions + Recent Activity -->
+      <div class="grid-2" style="margin-bottom: 2rem;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Quick Actions</div>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;">Start an encrypted transmission or verify an incoming stego-image against the blockchain.</p>
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <button class="btn btn-primary" data-action-view="hide" style="justify-content: flex-start;">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              Embed & Register New Image
+            </button>
+            <button class="btn btn-secondary" data-action-view="verify" style="justify-content: flex-start;">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Verify Image Integrity
+            </button>
+            <button class="btn btn-secondary" data-action-view="extract" style="justify-content: flex-start;">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              Extract & Decrypt Message
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Recent On-Chain Activity</div>
+            <button class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" onclick="BlockchainUI.refreshDashboard()">Refresh</button>
+          </div>
+          <div id="dash-recent-activity">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Smart Contract Deployment Info Card -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Configured Smart Contract Registry</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+          <div>
+            <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Contract Address:</span>
+            <div class="hash-pill" id="dash-contract-addr">Loading...</div>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-dim);">
+            StegoChainRegistry stores immutable (recordId, imageHash, sender, timestamp) tuples. It contains zero plaintext, keys, or passwords.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 3: HIDE MESSAGE -->
+    <!-- ========================================== -->
+    <section id="view-hide" class="view-section">
+      <div style="margin-bottom: 2rem;">
+        <h2 style="font-size: 1.85rem; font-weight: 700; margin-bottom: 0.25rem;">Hide & Encrypt Message</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Conceal authenticated ciphertext inside a lossless PNG and anchor its cryptographic fingerprint</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Input Form Card -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">1. Cover Image Selection</div>
+            <button class="btn btn-secondary" id="btn-generate-sample-cover" style="font-size: 0.78rem; padding: 0.35rem 0.65rem;">
+              Use Sample Cover
+            </button>
+          </div>
+
+          <div class="upload-zone" id="cover-dropzone">
+            <svg class="upload-icon" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <div class="upload-title">Drop cover PNG image here or click to browse</div>
+            <div class="upload-hint">Lossless PNG only • RGB / RGBA • Max 16 MB</div>
+            <input type="file" id="cover-input" accept="image/png" />
+          </div>
+
+          <div id="cover-preview-box" class="preview-container" style="display: none; margin-top: 1rem;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted);">
+              <span id="cover-filename">image.png</span>
+              <span id="cover-filesize">0 KB</span>
+            </div>
+            <div class="preview-box">
+              <img id="cover-preview-img" alt="Cover Preview" />
+            </div>
+            <div style="background: var(--bg-tertiary); padding: 0.75rem; border-radius: var(--radius-sm); font-size: 0.8rem; display: flex; justify-content: space-between;">
+              <span>Dimensions: <strong id="capacity-dimensions">0 × 0</strong></span>
+              <span>Available Capacity: <strong id="capacity-max-bytes" style="color: var(--accent-cyan);">0 bytes</strong></span>
+            </div>
+          </div>
+
+          <div class="card-header" style="margin-top: 1.5rem;">
+            <div class="card-title">2. Confidential Payload & Credentials</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="embed-title">Transmission Title / Label (Optional)</label>
+            <input type="text" id="embed-title" class="form-control" placeholder="e.g. Field Operations Report Alpha" />
+          </div>
+
+          <div class="form-group">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+              <label class="form-label" for="embed-message" style="margin: 0;">Secret Message</label>
+              <span style="font-size: 0.75rem; color: var(--text-dim);" id="payload-size-label">0 bytes</span>
+            </div>
+            <textarea id="embed-message" class="form-control" placeholder="Enter confidential message here (UTF-8, Unicode, Emojis supported)..."></textarea>
+            <div class="progress-bar">
+              <div class="progress-fill" id="capacity-progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+              <label class="form-label" for="embed-passphrase" style="margin: 0;">Secret Passphrase (AES-256 Key Derivation)</label>
+              <span id="pass-strength-label" style="font-size: 0.75rem;"></span>
+            </div>
+            <div class="input-with-button">
+              <input type="password" id="embed-passphrase" class="form-control" placeholder="Enter strong secret passphrase" />
+              <button type="button" class="btn-input-icon btn-toggle-pass" data-target="embed-passphrase" title="Show / Hide Passphrase">👁️</button>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.35rem;">
+              Key derived with scrypt (N=16384, r=8, p=1). Never transmitted or stored anywhere.
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="btn-embed-action" style="margin-top: 1rem;">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <span>Encrypt & Embed Message</span>
+          </button>
+        </div>
+
+        <!-- Output / Results Preview Card -->
+        <div>
+          <div class="card" id="embed-results-card" style="display: none;">
+            <div class="card-header">
+              <div class="card-title">3. Generated Stego-Image & Metrics</div>
+              <span class="badge badge-success">Generated</span>
+            </div>
+
+            <div class="preview-box" style="height: 240px; margin-bottom: 1rem;">
+              <img id="stego-preview-img" alt="Generated Stego Image" />
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; margin-bottom: 1.5rem;">
+              <a id="stego-download-btn" class="btn btn-success" style="flex: 1;" download="stegochain_image.png">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Download Stego PNG
+              </a>
+              <button class="btn btn-primary" id="btn-register-embed-result" style="flex: 1;">
+                Register on Blockchain
+              </button>
+            </div>
+
+            <!-- Hash & Record ID -->
+            <div style="margin-bottom: 1.25rem;">
+              <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Exact File SHA-256 Digest:</span>
+              <div class="hash-pill">
+                <span id="embed-result-hash">0x...</span>
+                <button class="copy-btn btn-copy" data-copy-target="embed-result-hash" title="Copy Hash">📋</button>
+              </div>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+              <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Generated Record ID:</span>
+              <div class="hash-pill">
+                <span id="embed-result-record-id">0x...</span>
+                <button class="copy-btn btn-copy" data-copy-target="embed-result-record-id" title="Copy Record ID">📋</button>
+              </div>
+            </div>
+
+            <!-- Distortion Metrics Table -->
+            <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); margin-bottom: 1.25rem;">
+              <div style="font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem;">Image Quality Measurements</div>
+              <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; font-size: 0.82rem;">
+                <div>PSNR: <strong id="embed-metric-psnr" style="color: var(--accent-cyan);">--</strong></div>
+                <div>MSE: <strong id="embed-metric-mse">--</strong></div>
+                <div>SSIM: <strong id="embed-metric-ssim">--</strong></div>
+                <div>Quality Rating: <strong id="embed-metric-rating" style="color: var(--status-success);">--</strong></div>
+              </div>
+              <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.5rem; border-top: 1px solid var(--border-subtle); padding-top: 0.4rem;">
+                Steganalysis Indicator: <strong id="embed-steganalysis-verdict">--</strong>
+              </div>
+            </div>
+
+            <!-- Confirmation Receipt Box -->
+            <div id="embed-blockchain-receipt" style="display: none; background: rgba(16, 185, 129, 0.1); border: 1px solid var(--status-success); border-radius: var(--radius-md); padding: 1rem;">
+              <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--status-success); font-weight: 600; font-size: 0.9rem; margin-bottom: 0.4rem;">
+                ✅ Registered On-Chain Successfully
+              </div>
+              <div style="font-size: 0.78rem; color: var(--text-main); margin-bottom: 0.25rem;">
+                Tx Hash: <span id="embed-receipt-tx" style="font-family: var(--font-mono); color: #38bdf8;">--</span>
+              </div>
+              <div style="font-size: 0.78rem; color: var(--text-main);">
+                Block Number: <strong id="embed-receipt-block">--</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Empty Instruction State -->
+          <div class="card" id="embed-empty-instruction" style="border: 2px dashed var(--border-subtle); background: transparent; text-align: center; padding: 3rem 1.5rem;">
+            <svg viewBox="0 0 24 24" width="48" height="48" stroke="var(--text-dim)" fill="none" style="margin-bottom: 1rem;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            <h4 style="font-size: 1rem; color: var(--text-muted); margin-bottom: 0.4rem;">Stego-Image Result Awaiting Input</h4>
+            <p style="font-size: 0.82rem; color: var(--text-dim); max-width: 320px; margin: 0 auto;">Select a cover image, enter your secret message and passphrase, then click "Encrypt & Embed Message".</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 4: EXTRACT MESSAGE -->
+    <!-- ========================================== -->
+    <section id="view-extract" class="view-section">
+      <div style="margin-bottom: 2rem;">
+        <h2 style="font-size: 1.85rem; font-weight: 700; margin-bottom: 0.25rem;">Extract & Decrypt Message</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Extract embedded LSB data and authenticate AES-256-GCM ciphertext</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">1. Upload Stego-Image</div>
+          </div>
+
+          <div class="upload-zone" id="extract-dropzone">
+            <svg class="upload-icon" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <div class="upload-title">Drop received stego PNG image here</div>
+            <div class="upload-hint">Lossless PNG with embedded StegoChain payload</div>
+            <input type="file" id="extract-input" accept="image/png" />
+          </div>
+
+          <div id="extract-preview-box" class="preview-container" style="display: none; margin-top: 1rem;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted);">
+              <span id="extract-filename">stego.png</span>
+            </div>
+            <div class="preview-box">
+              <img id="extract-preview-img" alt="Extract Preview" />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top: 1.5rem;">
+            <label class="form-label" for="extract-passphrase">Secret Decryption Passphrase</label>
+            <div class="input-with-button">
+              <input type="password" id="extract-passphrase" class="form-control" placeholder="Enter passphrase agreed with sender" />
+              <button type="button" class="btn-input-icon btn-toggle-pass" data-target="extract-passphrase" title="Show / Hide Passphrase">👁️</button>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="btn-extract-action">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            Extract & Authenticate Message
+          </button>
+        </div>
+
+        <div>
+          <!-- Decrypted Result Card -->
+          <div class="card" id="extract-result-box" style="display: none;">
+            <div class="card-header">
+              <div class="card-title">Decrypted Confidential Plaintext</div>
+              <span id="extracted-blockchain-badge" class="badge badge-success">Verified</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Authenticated Plaintext Content:</label>
+              <textarea id="extracted-message-text" class="form-control" style="font-family: var(--font-mono); min-height: 140px; color: #38bdf8;" readonly></textarea>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 1.25rem;">
+              <button class="btn btn-secondary btn-copy" data-copy-target="extracted-message-text" style="font-size: 0.82rem;">
+                📋 Copy Plaintext
+              </button>
+            </div>
+
+            <div>
+              <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Image SHA-256 Digest:</span>
+              <div class="hash-pill" id="extracted-image-hash">0x...</div>
+            </div>
+          </div>
+
+          <!-- Decryption Error Banner -->
+          <div class="card" id="extract-error-box" style="display: none; border-left: 4px solid var(--status-danger);">
+            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--status-danger); font-weight: 600; margin-bottom: 0.5rem;">
+              <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              Decryption Authentication Failed
+            </div>
+            <p id="extract-error-text" style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+              The secret passphrase is incorrect, or the stego-image was corrupted, recompressed, or tampered with.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 5: VERIFY IMAGE -->
+    <!-- ========================================== -->
+    <section id="view-verify" class="view-section">
+      <div style="margin-bottom: 2rem;">
+        <h2 style="font-size: 1.85rem; font-weight: 700; margin-bottom: 0.25rem;">Verify Image Integrity</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Cryptographic exact-byte comparison against immutable smart contract records</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">1. Upload Image to Verify</div>
+          </div>
+
+          <div class="upload-zone" id="verify-dropzone">
+            <svg class="upload-icon" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <div class="upload-title">Drop image to test cryptographic integrity</div>
+            <div class="upload-hint">PNG format • Will calculate SHA-256 digest</div>
+            <input type="file" id="verify-input" accept="image/png" />
+          </div>
+
+          <div id="verify-preview-box" class="preview-container" style="display: none; margin-top: 1rem;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted);">
+              <span id="verify-filename">image.png</span>
+            </div>
+            <div class="preview-box">
+              <img id="verify-preview-img" alt="Verify Preview" />
+            </div>
+            <div style="margin-top: 0.5rem;">
+              <span style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase;">Calculated Hash:</span>
+              <div class="hash-pill" id="verify-computed-hash-quick" style="font-size: 0.75rem;">Computing...</div>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top: 1.25rem;">
+            <label class="form-label" for="verify-record-id">Blockchain Record ID (Optional for Direct Lookup)</label>
+            <input type="text" id="verify-record-id" class="form-control" placeholder="Leave blank for automatic hash reverse-lookup, or enter 0x..." />
+          </div>
+
+          <button class="btn btn-primary btn-block" id="btn-verify-action">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Verify Image Integrity
+          </button>
+        </div>
+
+        <div>
+          <!-- Verification Result Card -->
+          <div class="card" id="verify-result-card" style="display: none;">
+            <div class="card-header">
+              <div class="card-title" id="verify-status-title">Verification Result</div>
+              <span id="verify-status-badge" class="badge badge-success">MATCH</span>
+            </div>
+
+            <p id="verify-status-desc" style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.25rem;"></p>
+
+            <div style="margin-bottom: 1rem;">
+              <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Calculated File Digest:</span>
+              <div class="hash-pill" id="verify-actual-hash">0x...</div>
+            </div>
+
+            <div style="margin-bottom: 1.25rem;">
+              <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Expected On-Chain Digest:</span>
+              <div class="hash-pill" id="verify-expected-hash" style="color: var(--accent-cyan);">0x...</div>
+            </div>
+
+            <div id="verify-record-details" style="display: none; background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+              <div style="font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem;">Blockchain Record Metadata</div>
+              <div style="font-size: 0.8rem; margin-bottom: 0.35rem;">
+                Registered By: <span id="verify-record-sender" style="font-family: var(--font-mono); color: #38bdf8;">--</span>
+              </div>
+              <div style="font-size: 0.8rem;">
+                Registration Timestamp: <strong id="verify-record-time">--</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 6: BLOCKCHAIN EXPLORER -->
+    <!-- ========================================== -->
+    <section id="view-explorer" class="view-section">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem;">
+        <div>
+          <h2 style="font-size: 1.85rem; font-weight: 700; margin-bottom: 0.25rem;">Blockchain Registry Explorer</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Read-only public ledger of all immutable stego-image fingerprints</p>
+        </div>
+        <button class="btn btn-secondary" id="btn-refresh-explorer">
+          🔄 Refresh Ledger
+        </button>
+      </div>
+
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <input type="text" id="explorer-search-input" class="form-control" placeholder="Search by Record ID, Image Hash, or Wallet Address..." />
+      </div>
+
+      <div id="explorer-records-list">
+        <!-- Dynamically rendered list of on-chain records -->
+      </div>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- VIEW 8: CYBER NETWORK MONITOR -->
+    <!-- ========================================== -->
+    <section id="view-network-monitor" class="view-section">
+      <div class="nm-page-head">
+        <div>
+          <span class="nm-eyebrow"><span class="nm-live-dot"></span> LOCAL SECURITY TOOL</span>
+          <h1>Cyber Network <span>Monitor</span></h1>
+          <p>Discover local-network neighbours and nearby Bluetooth LE advertisements on this computer.</p>
+        </div>
+        <div class="nm-head-actions">
+          <span id="nm-network-state" class="nm-state-pill"><i></i> Initializing</span>
+          <button id="nm-scan-btn" class="nm-primary-btn" type="button"><span aria-hidden="true">⟳</span> Scan Network + Bluetooth</button>
+        </div>
+      </div>
+
+      <div class="nm-metrics-row">
+        <article class="nm-metric"><span class="nm-metric-icon">⌘</span><div><small>Discovered</small><strong id="nm-total-count">—</strong><span>Current observations</span></div></article>
+        <article class="nm-metric is-green"><span class="nm-metric-icon">●</span><div><small>Registered</small><strong id="nm-registered-count">—</strong><span>Trusted in this app</span></div></article>
+        <article class="nm-metric is-red"><span class="nm-metric-icon">!</span><div><small>Unregistered</small><strong id="nm-unknown-count">—</strong><span>Review, not a threat verdict</span></div></article>
+        <article class="nm-metric is-blue"><span class="nm-metric-icon">⌁</span><div><small>Bluetooth</small><strong id="nm-bluetooth-count">—</strong><span>Nearby advertisements</span></div></article>
+      </div>
+
+      <div class="nm-main-grid">
+        <section class="nm-panel nm-map-panel">
+          <div class="nm-panel-head">
+            <div><span class="nm-panel-kicker">TOPOLOGY VIEW</span><h2>Live device constellation</h2></div>
+            <div class="nm-view-switch"><span class="is-active">3D Globe</span><span>Radar</span><span>Map</span></div>
+          </div>
+          <div class="nm-globe-stage" id="nm-globe-stage">
+            <div class="nm-orbit nm-orbit-a"></div><div class="nm-orbit nm-orbit-b"></div><div class="nm-orbit nm-orbit-c"></div>
+            <div class="nm-globe-glow"></div>
+            <svg id="nm-network-svg" viewBox="0 0 800 500" role="img" aria-label="Network topology map showing discovered devices and their registration status" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <radialGradient id="nm-globe-fill"><stop offset="0%" stop-color="#083c5d"/><stop offset="70%" stop-color="#03172d"/><stop offset="100%" stop-color="#020b18"/></radialGradient>
+                <filter id="nm-soft-glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <circle cx="400" cy="250" r="142" fill="url(#nm-globe-fill)" stroke="#087eaa" stroke-opacity=".75" stroke-width="2"/>
+              <ellipse cx="400" cy="250" rx="142" ry="50" fill="none" stroke="#087eaa" stroke-opacity=".45"/>
+              <ellipse cx="400" cy="250" rx="142" ry="95" fill="none" stroke="#087eaa" stroke-opacity=".32"/>
+              <ellipse cx="400" cy="250" rx="54" ry="142" fill="none" stroke="#087eaa" stroke-opacity=".38"/>
+              <ellipse cx="400" cy="250" rx="100" ry="142" fill="none" stroke="#087eaa" stroke-opacity=".25"/>
+              <path d="M275 210 Q400 160 525 210 M270 285 Q400 330 530 285 M320 130 Q360 250 320 370 M480 130 Q440 250 480 370" fill="none" stroke="#0a6e96" stroke-opacity=".25"/>
+              <g id="nm-links"></g><g id="nm-nodes"></g>
+              <g class="nm-hub" filter="url(#nm-soft-glow)"><circle cx="400" cy="250" r="46" fill="#031a2c" stroke="#10e8b1" stroke-width="3"/><circle cx="400" cy="250" r="35" fill="#052e48" stroke="#1aa8ff" stroke-opacity=".8"/><rect x="382" y="235" width="36" height="25" rx="3" fill="none" stroke="#7dd3fc" stroke-width="3"/><path d="M377 264h46M393 260v4m14-4v4" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/><text x="400" y="287" text-anchor="middle" fill="#e6fbff" font-size="13" font-weight="700">THIS PC</text></g>
+            </svg>
+            <div class="nm-map-legend"><span><i class="nm-legend-green"></i> Registered</span><span><i class="nm-legend-red"></i> Unregistered</span><span><i class="nm-legend-line"></i> Observed connection</span></div>
+            <div class="nm-map-caption">Connections are visual relationships to this host, not proof of direct traffic.</div>
+          </div>
+        </section>
+
+        <section class="nm-panel nm-device-panel">
+          <div class="nm-panel-head"><div><span class="nm-panel-kicker">INVENTORY</span><h2>Observed devices <span id="nm-device-heading-count">(0)</span></h2></div><button id="nm-refresh-btn" class="nm-icon-btn" type="button" aria-label="Refresh network observations">↻</button></div>
+          <div class="nm-filter-row"><button class="nm-filter is-active" data-nm-filter="all">All</button><button class="nm-filter" data-nm-filter="wifi">Wi-Fi</button><button class="nm-filter" data-nm-filter="bluetooth">Bluetooth</button><button class="nm-filter" data-nm-filter="unknown">Unregistered</button></div>
+          <div class="nm-device-table-wrap"><table class="nm-device-table"><thead><tr><th>Device</th><th>Connection / address</th><th>Status</th></tr></thead><tbody id="nm-device-rows"><tr><td colspan="3" class="nm-empty">Press Scan to discover devices.</td></tr></tbody></table></div>
+          <div class="nm-panel-foot"><span id="nm-last-scan">Not scanned yet</span><span>Local-only inventory</span></div>
+        </section>
+      </div>
+
+      <div class="nm-bottom-grid">
+        <section class="nm-panel nm-log-panel"><div class="nm-panel-head"><div><span class="nm-panel-kicker">EVENT STREAM</span><h2>Live activity log <span class="nm-live-badge"><i></i> LIVE</span></h2></div><button id="nm-clear-log" class="nm-text-btn" type="button">Clear</button></div><div id="nm-activity-log" class="nm-activity-log"><div class="nm-log-line"><time>--:--:--</time><span>Monitor ready. Run a scan to populate real observations.</span></div></div></section>
+        <section class="nm-panel nm-overview-panel"><div class="nm-panel-head"><div><span class="nm-panel-kicker">CONNECTION SOURCES</span><h2>Network overview</h2></div></div><div class="nm-source-list"><div><span class="nm-source-icon wifi">⌁</span><span>Wi-Fi neighbours</span><strong id="nm-wifi-count">0</strong></div><div><span class="nm-source-icon lan">⌘</span><span>Other LAN neighbours</span><strong id="nm-lan-count">0</strong></div><div><span class="nm-source-icon hotspot">◉</span><span>Hotspot interface</span><strong id="nm-hotspot-count">0</strong></div><div><span class="nm-source-icon bt">ᛒ</span><span>Bluetooth nearby</span><strong id="nm-bt-overview">0</strong></div></div><div id="nm-adapter-summary" class="nm-adapter-summary">Adapter status will appear after the first scan.</div></section>
+        <section class="nm-panel nm-radar-panel"><div class="nm-panel-head"><div><span class="nm-panel-kicker">PROXIMITY</span><h2>Signal radar</h2></div><span class="nm-radar-status" id="nm-radar-status">IDLE</span></div><div class="nm-radar-wrap"><svg id="nm-radar-svg" viewBox="0 0 320 220" role="img" aria-label="Decorative radar view of nearby Bluetooth signals"><circle cx="160" cy="110" r="28"/><circle cx="160" cy="110" r="55"/><circle cx="160" cy="110" r="82"/><circle cx="160" cy="110" r="105"/><path d="M55 110H265M160 5V215M86 36L234 184M86 184L234 36"/><path class="nm-radar-sweep" d="M160 110 L160 5 A105 105 0 0 1 235 36 Z"/><g id="nm-radar-points"></g></svg></div><p class="nm-distance-note">Distance is only estimated from Bluetooth signal strength when available. Wi-Fi/LAN device distance is not exposed by standard neighbour discovery.</p></section>
+      </div>
+      <div class="nm-bottom-grid" style="margin-top:1.25rem;">
+        <section class="nm-panel">
+          <div class="nm-panel-head"><div><span class="nm-panel-kicker">SERVER OBSERVATIONS</span><h2>Devices contacting Flask</h2></div><span class="nm-radar-status" id="nm-server-count">0 CLIENTS</span></div>
+          <p class="nm-distance-note">Shows devices that have actually sent HTTP requests to this StegoChain server. It does not represent every device connected to Wi-Fi.</p>
+          <div class="nm-device-table-wrap"><table class="nm-device-table"><thead><tr><th>Client</th><th>Last endpoint / requests</th><th>Status</th></tr></thead><tbody id="nm-server-rows"><tr><td colspan="3" class="nm-empty">Waiting for remote Flask requests.</td></tr></tbody></table></div>
+        </section>
+        <section class="nm-panel">
+          <div class="nm-panel-head"><div><span class="nm-panel-kicker">DISTRIBUTED SYSTEMS LAB</span><h2>CAP theorem simulator</h2></div><span class="nm-radar-status" id="nm-cap-state">CONNECTED</span></div>
+          <p class="nm-distance-note">Educational two-replica simulation. It demonstrates policy choices during a partition; it is not a claim that this single Flask instance is a production distributed database.</p>
+          <div class="nm-cap-controls" style="display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0;">
+            <label>Policy <select id="nm-cap-policy"><option value="CP">CP-style</option><option value="AP">AP-style</option></select></label>
+            <button class="nm-primary-btn" id="nm-cap-partition" type="button">Simulate partition</button>
+            <button class="nm-icon-btn" id="nm-cap-heal" type="button">Heal</button>
+            <button class="nm-icon-btn" id="nm-cap-read" type="button">Demo read</button>
+            <button class="nm-icon-btn" id="nm-cap-write" type="button">Demo write</button>
+            <button class="nm-icon-btn" id="nm-cap-reset" type="button">Reset</button>
+          </div>
+          <div class="nm-source-list">
+            <div><span>Replica A</span><strong id="nm-cap-a">Available</strong></div>
+            <div><span>Replica B</span><strong id="nm-cap-b">Available</strong></div>
+            <div><span>Last decision</span><strong id="nm-cap-decision">NORMAL</strong></div>
+          </div>
+          <p id="nm-cap-explanation" class="nm-adapter-summary">CAP simulation status will appear here.</p>
+        </section>
+      </div>
+      <div id="nm-warning-box" class="nm-warning-box" hidden></div>
+      <p class="nm-privacy-note"><strong>Privacy & accuracy:</strong> scans are restricted to requests from this computer. Wi-Fi/LAN results come from the operating system's neighbour cache, not a full router client list. Bluetooth shows nearby advertisements, not necessarily paired or connected devices. Unknown means not registered here—not confirmed malicious.</p>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 7: SETTINGS & DOCS -->
+    <!-- ========================================== -->
+    <section id="view-settings" class="view-section">
+      <div style="margin-bottom: 2rem;">
+        <h2 style="font-size: 1.85rem; font-weight: 700; margin-bottom: 0.25rem;">Settings & System Documentation</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Deployment parameters, runtime environment, and operational guide</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 2rem;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Runtime & Backend Configuration</div>
+          </div>
+          <table style="width: 100%; font-size: 0.85rem; border-collapse: collapse;">
+            <tr style="border-bottom: 1px solid var(--border-subtle);">
+              <td style="padding: 0.5rem 0; color: var(--text-dim);">Backend Framework:</td>
+              <td style="text-align: right; font-weight: 600;">Python 3.14 + Flask 3.1</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border-subtle);">
+              <td style="padding: 0.5rem 0; color: var(--text-dim);">Steganography:</td>
+              <td style="text-align: right; font-weight: 600;">1-bit RGB LSB (STEG01 Header)</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border-subtle);">
+              <td style="padding: 0.5rem 0; color: var(--text-dim);">Authenticated Encryption:</td>
+              <td style="text-align: right; font-weight: 600;">AES-256-GCM + scrypt KDF</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border-subtle);">
+              <td style="padding: 0.5rem 0; color: var(--text-dim);">Integrity Hashing:</td>
+              <td style="text-align: right; font-weight: 600;">Exact-File SHA-256</td>
+            </tr>
+            <tr>
+              <td style="padding: 0.5rem 0; color: var(--text-dim);">Blockchain Node:</td>
+              <td style="text-align: right; font-weight: 600;">Hardhat Local Node (Chain 31337)</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Local Blockchain Quickstart</div>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem;">
+            To spin up the real Ethereum local network and deploy the smart contract on Windows:
+          </p>
+          <div style="background: var(--bg-input); padding: 0.85rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.78rem; color: #38bdf8; line-height: 1.8;">
+            # Quickest: Universal Launcher (Node + Contract + Flask)<br>
+            python run_demo.py<br><br>
+            # Or Windows Batch File:<br>
+            start_local_demo.bat<br><br>
+            # Or Manual Terminals:<br>
+            npx hardhat node<br>
+            npm run deploy:local<br>
+            python backend/app.py
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Notification Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div>
+        <strong>StegoChain</strong> — Academic Cybersecurity & Blockchain Project • MIT License
+      </div>
+      <div>
+        Hide the Message. Verify the Image. Trust the Proof.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modular Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/stego-ui.js"></script>
+  <script src="js/blockchain-ui.js"></script>
+  <script src="js/network-monitor.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

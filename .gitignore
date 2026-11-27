@@ -1,0 +1,29 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Node & Hardhat
+node_modules/
+artifacts/
+cache/
+typechain-types/
+
+# Uploads and temporary files
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/temp/*
+!backend/temp/.gitkeep
+
+# Environments & Secrets
+.env
+.env.local
+*.log
+
+# OS generated
+.DS_Store
+Thumbs.db
+
+# Local trusted-device labels for the Network Monitor (private to each machine)
+backend/network_registry.json

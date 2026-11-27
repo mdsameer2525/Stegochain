@@ -1,0 +1,12 @@
+# StegoChain Backend Requirements
+flask>=3.0.0
+flask-cors>=4.0.0
+pillow>=10.0.0
+numpy>=1.26.0
+cryptography>=42.0.0
+pytest>=8.0.0
+requests>=2.31.0
+python-dotenv>=1.0.0
+
+# Optional Windows Bluetooth Low Energy discovery for Network Monitor
+bleak>=0.22.3; platform_system == "Windows"
